@@ -142,3 +142,107 @@ Data under test: the public biographical data entered earlier through athlete pa
 - Every case has a result (pass, fail, not supported, or blocked with the reason).
 - All write cases cleaned up or listed in entity-id-log.md.
 - Defects listed with the case id. No real-player health claim in any record.
+
+## 10. Results (executed 2026-11-27)
+
+Marker: `FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD`. All clinical values below are invented. Run through the real UI (Playwright, Chromium desktop 1400x1100) on the testing preview, squad Real Madrid, with the main-app test account from `.env.local` (values not recorded). That account has write access to everything: weight, assessment, supplement (owner-level). It is the only account used, so cases that need a second or lower-privilege account are NOT RUN. Test athletes: A = Éder Militão, B = Rodrygo, C = Federico Valverde. Screenshots: `screenshots/nm-*.png`. Scripts were in /tmp/nm (not committed).
+
+Corrections to the plan's premises found during the run:
+- The `/nutrition` weight modal does validate (empty, 0, -5 all show "Peso inválido"). The plan said the server action path had no check. Only the modal path was tested, so the server action itself is untested.
+- The Tratamentos tab is read-only (no edit or delete). Edit and delete exist only on `/medication`.
+
+### 10.1 Nutrition
+
+| ID | Result | What was seen |
+|---|---|---|
+| N-01 | PASS | Militão 78.4 kg on 27/11/2026 saved from `/nutrition`. "Pesagens Recentes (1)", row shows 78.4 kg, date, "Tiago Pimentel Live" as recorder. nm-N01-weight-created.png |
+| N-02 | PASS | Same athlete and date with 78.9: no error, count stayed (1), value 78.9, also after reload. |
+| N-03 | PASS | Rodrygo 80.2 on 27/11 added. List (2), Militão still 78.9. |
+| N-04 | PASS | Militão 78.0 on 26/11 added. List (3): two Militão rows (78.9 on 27/11, 78 on 26/11). nm-N04-weights-list.png |
+| N-05 | PASS | Athlete page > Nutrição > Registar, 27/11, 79.1. Tab shows 79.1 (27/11) and 78 (26/11). `/nutrition` shows Militão 79.1 on 27/11 and still 3 rows total, so one row per date. |
+| N-06 | PASS | Tab modal: empty, 0 and -5 each show "Peso inválido". Nothing saved. nm-N06-athlete-weight-validation.png |
+| N-07 | PASS (plan premise wrong) | `/nutrition` modal also shows "Peso inválido" for empty, 0, -5. List unchanged at 3. The server action alone was not called without the modal. nm-N07-nutrition-weight-validation.png |
+| N-08 | NOT RUN | Needs audit-log access. No audit UI was used. |
+| N-09 | NOT RUN | Needs a read-only account. Not available. |
+| N-10 | PASS | Militão, 27/11, 8 skinfolds x 7.5 mm, urine 1.018. "Avaliações Recentes (1)": 60mm, DEU 1.018, 27/11/2026. Summary grid showed 60 with "SEM AVALIAÇÃO" because Militão had no limit yet. After N-16 (limit 55) it showed "/ 55mm, ACIMA DO LIMITE". nm-N10-assessment-list.png |
+| N-11 | PASS | Rodrygo, date only: saved. List count 2, summary shows "—" and "SEM AVALIAÇÃO". An all-empty assessment row is accepted. |
+| N-12 | PASS | Militão Nutrição tab: assessment column 27/11 with weight 79.1 for the same date, height 186, 8 skinfolds 7.5, soma 60, urine 1.018. "Evolução" chart shows the 27/11 point. nm-N12-athlete-assessment.png |
+| N-13 | PASS | Filter "Militão" leaves 1 of 2 assessments. nm-N13-assessment-filter.png |
+| N-14 | PASS (not supported, confirmed) | No edit control on the assessment list, the athlete tab table or the summary. Correction is a new assessment. |
+| N-15 | NOT RUN | Needs the physio account. Only an owner-level account was used. |
+| N-16 | PASS | Limit set to 55 mm on Militão's tab. Persisted after reload ("55 mm"). `/nutrition` summary changed to "ACIMA DO LIMITE". The limit was empty before and stays 55 (no clear in test). nm-N16-limit-55.png |
+| N-17 | PASS | `TEST-Supplement A`, 5 g, daily, start 27/11, notes with the marker. "SUPLEMENTOS (1)", item shows Ativo, 5 g, daily, 27/11, "Tiago Pimentel Live" and the notes with the marker. nm-N17-supplement-added.png |
+| N-18 | PASS | Empty name: modal stays open with "Nome do suplemento obrigatório". nm-N18-supplement-empty-name.png |
+| N-19 | FAIL (defect D-1) | `TEST-Supplement B` with start 27/11 and end 20/11 saved and shows "Terminado 27/11 – 20/11". No date-order check. nm-N19-supplement-end-before-start.png |
+| N-20 | PASS | Remover on both test supplements: both disappeared at once and stayed gone after reload ("SUPLEMENTOS" with no count). No confirmation prompt exists. nm-N20-supplements-deleted.png |
+| N-21 | PASS (not supported, confirmed) | 0 edit controls on the supplement list. Only Remover. |
+| N-22 | NOT RUN | Needs the physio account. |
+| N-23 | NOT RUN | Needs a second-squad account. |
+| N-24 | NOT RUN | The axe smoke spec was not written (plan says not in scope of this step). |
+
+### 10.2 Medication
+
+All records created on `/medication?squadId=<Real Madrid>` with prefix `TEST-`, then deleted at the end (list returned to "Sem administrações registadas", nm-M-cleanup-empty.png). Counts below are from the second full run; the first run gave the same results.
+
+| ID | Result | What was seen |
+|---|---|---|
+| M-01 | PASS | Militão, `TEST-MED-A`, 10 mg, Oral, notes with marker. Row at top: ORAL, 10 mg, "#3 Éder Militão · DEF", notes, date/time, "Tiago Pimentel Live". nm-M01-medication-created.png |
+| M-02 | PASS (UI part) / NOT RUN (DB part) | The form has no administrator field and the row shows the logged-in user. The `administered_by` column was not read. |
+| M-03 | PASS | Rodrygo records for IM, Intra-articular, IV, Tópico, Outro saved. Labels shown: IM (INTRAMUSCULAR), INTRA-ARTICULAR, IV (INTRAVENOSO), TÓPICO, OUTRO. nm-M03-routes.png |
+| M-04 | PASS | Valverde with only name: saved, route ORAL, current time, no dose or notes shown (nothing, not "—"). |
+| M-05 | PASS | List had 9 rows. Search `TEST-MED-A`: 1. Search "Militão": 1. Date 27/11 to 27/11: 8 (future record excluded). 28/11 to 31/12: 1. Before 26/11: 0. nm-M05-filters.png |
+| M-06 | PASS | Militão's Tratamentos tab lists `TEST-MED-A`, 10 mg and the marker text. The tab has no edit or delete buttons. nm-M06-athlete-treatments-tab.png |
+| M-07 | PASS (same-user only) | Edit to `TEST-MED-A2`, 20 mg, IM, new notes: row updated in place, athlete still Militão, administrator still "Tiago Pimentel Live". Edit by a different user not tested (M-09). nm-M07-row-edited.png |
+| M-08 | PASS | Atleta select is disabled and shows "#3 Éder Militão". nm-M07-edit-modal.png |
+| M-09 | NOT RUN | Needs a second writer account. |
+| M-10 | NOT RUN | Forged API call, outside the UI. |
+| M-11 | PASS | Cleared name in edit modal: alert "Nome do medicamento obrigatório", nothing saved. |
+| M-12 | PASS | Empty name on create: same alert, no row. |
+| M-13 | PASS | Spaces only: same alert, no row. |
+| M-14 | NOT RUN | Needs an empty squad. |
+| M-15 | PASS with UX note (D-2) | Clearing Data e hora and saving shows the English message "Invalid time value" in the modal. Nothing saved, no crash. Message is not translated. nm-med-modal-M15.png |
+| M-16 | PASS (no limit observed) | 300-character name and about 4950-character note saved. Both rows appear in the list. No truncation or error seen. |
+| M-17 | PASS (behaviour recorded, D-3) | Date/time 7 days ahead (04/12/2026) saved and listed. No future-time rule. Log as defect only if staff expect a block. |
+| M-18 | PASS | Apagar then confirm on `TEST-MED-A2`: list 9 to 8, and the record is gone from Militão's Tratamentos tab. |
+| M-19 | PASS | Apagar then "Não": row stays (9 rows, A2 present). nm-M19-delete-confirm.png |
+| M-20 | NOT RUN | Needs a read-only account. |
+| M-21 | NOT RUN | Needs a second-squad account. |
+| M-22 | PASS (not supported, confirmed) | Create and edit modals have only Atleta, Medicamento, Dose, Via, Data e hora, Notas. No occurrence or diagnosis field. |
+| M-23 | NOT RUN | Activity feed UI not checked. |
+| M-24 | NOT RUN | Axe smoke spec not written. |
+
+### 10.3 Profile information
+
+Read back through the UI on `athletes/<id>?tab=medical` for all 26 players.
+
+| ID | Result | What was seen |
+|---|---|---|
+| P-01 | PASS | Six sampled pages (Courtois, Militão, Bellingham, Endrick, Mbappé, Brahim Díaz) show name, position, age, "Real Madrid", Altura and the bio line. nm-P01-profile-*.png |
+| P-02 | PASS | 26 of 26: Altura and the full notes text equal manual-profile-checklist.md. `/athletes?squadId=` shows "26 atletas ativos". Thiago Pitarch shows shirt 27 while the checklist row number is 26 (row index, not a mismatch). |
+| P-03 | PASS | All 26 notes start with "Public bio (Transfermarkt/Wikipedia, 2026-11-27)". |
+| P-04 | PASS | `heightCm` in real-madrid-dataset.json equals the checklist for 26 of 26. Nine players have a different Wikipedia height stored as `heightCmWikipedia` (Courtois, Huijsen, Camavinga, Endrick, Mbappé, Güler, Cucurella, Diomande, Pitarch); the app uses the Transfermarkt value. |
+| P-05 | PASS | No `@`, `+` followed by digits, 9+ digit numbers, IBAN or passport text on the 26 pages (UI text) or in the dataset JSON. |
+| P-06 | PASS | The notes contain no injury, medication or health wording (checked per player). |
+| P-07 | PASS (known gap stays) | Supplement notes and medication notes show the marker on screen. Weights, skinfolds and urine values cannot carry it. |
+| P-08 | PASS | Opening "Editar dados clínicos" and saving unchanged on Militão kept Altura 186 and the notes. |
+| P-09 | FAIL (defect D-4) | On Militão: 0 saved (Altura then shows "—"), -1 saved (shows "-1 cm"), 400 saved (shows "400 cm"). No validation or error. "abc" cannot be typed into the number field. Original 186 was restored and checked (186 cm, notes intact). nm-P09-height-*-stored.png |
+| P-10 | NOT RUN | No pre-profile notes snapshot to compare. |
+| P-11 | PASS | Militão Nutrição tab header "Peso Diário · Altura 186 cm" equals the profile height. |
+| P-12 | NOT RUN | Needs read-only and other-squad accounts. |
+
+### 10.4 Defects and observations
+
+- D-1: supplement end date earlier than start date is accepted (N-19).
+- D-2: invalid medication time shows untranslated "Invalid time value" (M-15).
+- D-3: future medication administration time is accepted (M-17).
+- D-4: Altura accepts 0, negative and 400 cm (P-09).
+- O-1: assessment summary shows "SEM AVALIAÇÃO" until the athlete has a skinfold limit, even when a sum exists.
+- O-2: supplement removal has no confirmation (N-20).
+
+### 10.5 Records left in the app
+
+Weights and assessments have no UI delete, so they remain (listed in entity-id-log.md). Test supplements and test medications were deleted. Militão's skinfold limit is now 55 mm and his Altura is 186 cm (restored).
+
+### 10.6 Summary
+
+60 cases: PASS 43 (including "not supported, confirmed" and UI-part passes), FAIL 2 (N-19, P-09), NOT RUN 15 (N-08, N-09, N-15, N-22, N-23, N-24, M-09, M-10, M-14, M-20, M-21, M-23, M-24, P-10, P-12). M-02 is PASS for its UI part only; its DB read was not done. Reasons for NOT RUN: no second or lower-privilege account, no DB or audit access used, axe spec not written.

@@ -157,3 +157,16 @@ Auto-created empty by diagnosis (migration 099) for 16 injury players, then edit
 | occurrence (review fix B1) | Álvaro Carreras | disease, Em Avaliação | Rastreio analítico: vitamina D baixa (ref. diagnóstico), 2026-11-16 | same |
 | occurrence (review fix B1) | Bernardo Silva | complaint, Disponível | Sono irregular em período de viagens (ref. diagnóstico), 2026-11-21 | same |
 | occurrence (review fix B1) | Trent Alexander-Arnold | complaint, Disponível | Desconforto na anca direita com sobrecarga (ref. diagnóstico), 2026-11-19 | same |
+## Nutrition and medication test records (2026-11-27, all FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD)
+Created through the UI. Ids are not shown on screen; records are identified by athlete and date. Weights and assessments have no UI delete and remain.
+| type | athlete | key | value | status |
+|---|---|---|---|---|
+| athlete_daily_weight | Éder Militão (2f8da770-4f8e-4761-a004-e6b41b68ed81) | 2026-11-27 | 79.1 kg (78.4, 78.9, then 79.1 by upsert) | remains |
+| athlete_daily_weight | Éder Militão | 2026-11-26 | 78.0 kg | remains |
+| athlete_daily_weight | Rodrygo (37613ca3-60d7-450a-ab07-a97a14926712) | 2026-11-27 | 80.2 kg | remains |
+| nutrition_assessment | Éder Militão | 2026-11-27 | 8 skinfolds x 7.5 mm (sum 60), urine 1.018 | remains |
+| nutrition_assessment | Rodrygo | 2026-11-27 | all numeric fields empty | remains |
+| skinfold_limit_mm | Éder Militão | n/a | 55 mm (was empty) | remains |
+| athlete_supplement | Éder Militão | start 2026-11-27 | TEST-Supplement A, TEST-Supplement B | deleted |
+| medication_administration | Militão, Rodrygo, Valverde | 2026-11-27 and 2026-12-04 | 9 records prefixed TEST- (A, IM, IA, IV, TOP, OTH, MIN, LONG, FUTURE), run twice | deleted |
+| height_cm edit (P-09 test) | Éder Militão | n/a | set to 0, -1, 400, restored to 186 | restored |

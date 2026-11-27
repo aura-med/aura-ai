@@ -82,3 +82,10 @@
 - Wrote nutrition-medication-test-plan.md: 24 nutrition cases, 24 medication cases, 12 profile cases, each with preconditions, steps, expected result and feasibility (UI now, UI needing an owner/nutritionist session, or manual).
 - Findings recorded in the plan from code reading, not executed: no UI edit for assessments or supplements; medication has no occurrence or diagnosis link; registerAthleteWeight has no value check and only that path writes an audit entry; the only stored Playwright session is physio, which cannot write assessments or supplements.
 - Nothing was run against the app and no repo code changed. gates/nutmed.json did not exist, so there were no review findings to fix.
+## Nutrition/medication test execution (2026-11-27)
+- Next.js docs not read: no repo code was written or changed. Read NutritionTab, NutritionClient, MedicationClient, MedicalTab, TreatmentsTab, TabNavigation, MedicalHistoryModal only to drive the UI. Credentials from .env.local at runtime, never written down. Scripts in /tmp/nm (not committed).
+- Ran all feasible cases through the UI with the main-app test account (it has owner-level write access). Results section added to nutrition-medication-test-plan.md (section 10): 60 cases, PASS 43, FAIL 2 (N-19 supplement end before start accepted, P-09 height 0/-1/400 accepted), NOT RUN 15 (no second or lower-privilege account, no DB/audit access, axe spec not written).
+- On-screen counts: weights list 1, 2, 3 after N-01, N-03, N-04, still 3 after upserts; assessments list 2; supplements 1 then 2 then 0 after delete; medication list 9 then 8 after delete, then 0 after cleanup; roster 26 atletas ativos; profile read-back 26 of 26 match.
+- Direct DB access: none used.
+- Side effects: weights and assessments remain (no UI delete). Militão skinfold limit set to 55 mm. Militão height was set to 0, -1, 400 during P-09 and restored to 186 (verified). The first medication run completed but its console output was lost; the whole medication set was recreated and re-run, final state is empty.
+- gates/nutmed.json does not exist, so there were no review findings to fix.

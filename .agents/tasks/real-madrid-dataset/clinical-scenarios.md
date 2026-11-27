@@ -42,3 +42,13 @@ All fictional, non-diagnostic. "Intended diagnosis" is for the next step (diagno
 | Vinicius Junior | Contusão na coxa esquerda | 2026-11-26 | Trauma | Disponível | Contusão do quadricípite (injury, coxa, contacto) | Gelo, mobilidade e retorno com protecção |
 
 Notes: Militão's second occurrence (2026-11-24) is a recurrence of the first, for diagnosis recurrence testing. Occurrences typed Doença/Outro or marked "sem diagnóstico" are intended for disease diagnoses or no diagnosis (no rehab plan).
+
+## Added for review finding B1 (marked occurrences for athlete-page diagnoses)
+| Player | Scenario | Intended diagnosis | Rehab approach |
+|---|---|---|---|
+| Dean Huijsen | Dor na barriga da perna esquerda em jogo | Lesão muscular gastrocnémio grau II | Protecção, carga progressiva, RTP |
+| Ibrahima Konaté | Torção do tornozelo direito em treino | Entorse tornozelo grau I | Propriocepção, mudanças de direção |
+| Álvaro Carreras | Rastreio: vitamina D baixa | Défice de vitamina D | Suplementação clínica, sem rehab |
+| Bernardo Silva | Sono irregular em viagens | Perturbação do sono | Higiene do sono, sem rehab |
+| Trent Alexander-Arnold | Desconforto na anca direita | FAI direito, sobrecarga | Gestão de carga, mobilidade da anca |
+All records: FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD.

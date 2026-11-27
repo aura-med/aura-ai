@@ -152,3 +152,8 @@ Auto-created empty by diagnosis (migration 099) for 16 injury players, then edit
 | rehab_protocol_session | Camavinga | Entorse do joelho esquerdo em jogo, 2026-11-08 | 99ff035a-624b-407a-9957-05fbb0f12213 | mcl_grade_i_ii | /rehab-protocol/99ff035a-624b-407a-9957-05fbb0f12213 |
 | rehab_protocol_session | Endrick | Dor no pubis em treino, 2026-11-15 | 0a811fad-5bec-4b30-adf1-a740a69fa3b0 | groin_chronic | /rehab-protocol/0a811fad-5bec-4b30-adf1-a740a69fa3b0 |
 | rehab_protocol_session | Mbappé | Dor no joelho direito ao salto, 2026-11-13 | 978e3cc1-509d-4c27-a504-b36ed4cd3173 | patellar_tendinopathy | /rehab-protocol/978e3cc1-509d-4c27-a504-b36ed4cd3173 |
+| occurrence (review fix B1) | Dean Huijsen | trauma, Em Avaliação | Dor na barriga da perna esquerda em jogo (ref. diagnóstico), 2026-11-22 | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| occurrence (review fix B1) | Ibrahima Konaté | trauma, Em Avaliação | Torção do tornozelo direito em treino (ref. diagnóstico), 2026-11-20 | same |
+| occurrence (review fix B1) | Álvaro Carreras | disease, Em Avaliação | Rastreio analítico: vitamina D baixa (ref. diagnóstico), 2026-11-16 | same |
+| occurrence (review fix B1) | Bernardo Silva | complaint, Disponível | Sono irregular em período de viagens (ref. diagnóstico), 2026-11-21 | same |
+| occurrence (review fix B1) | Trent Alexander-Arnold | complaint, Disponível | Desconforto na anca direita com sobrecarga (ref. diagnóstico), 2026-11-19 | same |

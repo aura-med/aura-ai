@@ -113,3 +113,42 @@ All carry "FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD" in the custom descri
 | diagnosis | Álvaro Carreras | none (athlete-page diagnosis, no occurrence) | DC3 Défice de vitamina D (disease) | Em Avaliação | /athletes/ce4ff4a5-f730-4ed8-ab8f-aeecf5c02e80 |
 | diagnosis | Bernardo Silva | none (athlete-page diagnosis, no occurrence) | DS1 Perturbação do sono (disease) | Disponível | /athletes/70678b79-0c59-4e74-94d2-a9e4bb402695 |
 | diagnosis | Trent Alexander-Arnold | none (athlete-page diagnosis, no occurrence) | JH2 FAI (injury, overuse) | Gestão de Carga | /athletes/9d36aeec-321c-4ba4-9368-c4c69e217bda |
+
+## Rehab plans (2026-11-27, created/edited via /rehab UI; one active plan per player)
+Auto-created empty by diagnosis (migration 099) for 16 injury players, then edited via UI (title + FICTIONAL marker, end date, occurrence link, 3 phases incl. 1 RTP, 2 RTP criteria, 2 plan days). 4 more created manually via "Registar Plano" (no occurrence available for those players).
+| type | player | occurrence | plan id | phases (RTP) / days | URL |
+|---|---|---|---|---|---|
+| rehab_plan | Dean Huijsen | none (athlete-page diagnosis or manual plan) | b2c6146e-7d58-40cc-82bb-7ed13a14fea4 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Ibrahima Konaté | none (athlete-page diagnosis or manual plan) | 50626ed9-eb93-44db-9c4b-ba443a3b388b | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Trent Alexander-Arnold | none (athlete-page diagnosis or manual plan) | 2ca14554-99de-4a51-b30c-f69d49b5e20d | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Endrick | Dor no pubis em treino, 2026-11-15 | b620e1d9-9ccd-4c50-a557-344733c19dfb | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Rodrygo | Dor no isquiotibial esquerdo, 2026-11-14 | 45cccdf7-442b-426c-a784-822f3cfc4987 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Kylian Mbappé | Dor no joelho direito ao salto, 2026-11-13 | 622c9e99-6269-4e98-b73d-b23fe8e1b149 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Vinicius Junior | Entorse do tornozelo direito em treino, 2026-11-12 | d94b6bd3-bec7-484e-9bed-9426698b6c2a | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Arda Güler | Lesão no flexor da anca esquerda, 2026-11-11 | 035c0686-58e7-417d-ad58-8424adec90b0 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Aurélien Tchouaméni | Fascite plantar do pé direito, 2026-11-10 | fcf8255b-1bdf-4836-ad01-9a8064705140 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Federico Valverde | Dor no gémeo direito, 2026-11-09 | 50e54f10-eee8-4a9a-b1e1-1b180ddc2398 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Eduardo Camavinga | Entorse do joelho esquerdo em jogo, 2026-11-08 | 0348a97a-6294-4028-afa7-6e78ccae2adc | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Jude Bellingham | Dor no ombro esquerdo após queda, 2026-11-07 | b5c3466b-a9dc-4df8-b33b-7e2cf5ecf62d | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Antonio Rüdiger | Contusão no joelho direito em treino, 2026-11-06 | 1b7a9141-1f86-4740-bc3a-880c2641ea96 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Ferland Mendy | Entorse do tornozelo esquerdo em jogo, 2026-11-05 | fdc0de85-786a-4792-857e-abfdf3af5a7f | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Éder Militão | Dor na face posterior da coxa direita em sprint, 2026-11-04 | cee5cf47-2490-45a3-b90f-081327d35f0b | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Thibaut Courtois | Contusão no dedo da mão direita em treino de bolas paradas, 2026-11-03 | 84b94cd9-8f26-401c-a3d9-5e7822b4dc90 | 3 (1) / 2 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Álvaro Carreras | none (athlete-page diagnosis or manual plan) | f25792d9-8a5d-4206-8620-ebd4d0618066 | 0 (0) / 0 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Bernardo Silva | none (athlete-page diagnosis or manual plan) | 159cc3a3-2bc2-4193-9a90-cf7c5af337c0 | 0 (0) / 0 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Marc Cucurella | none (athlete-page diagnosis or manual plan) | 998eb1fd-69b8-4879-8b3e-70ca811c46e1 | 0 (0) / 0 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| rehab_plan | Brahim Díaz | none (athlete-page diagnosis or manual plan) | c9c2bc12-a590-4f95-b921-f77690dd9cba | 0 (0) / 0 | /rehab?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+
+## Rehab protocol sessions (gate-based /rehab-protocol; created via authenticated Supabase client insert because no UI creates them; see phase-notes.md)
+| type | player | occurrence | session id | protocol key | URL |
+|---|---|---|---|---|---|
+| rehab_protocol_session | Militão | Dor na face posterior da coxa direita em sprint, 2026-11-04 | 4dc4fddc-ffc1-4b78-9238-fc824645a78a | hamstring | /rehab-protocol/4dc4fddc-ffc1-4b78-9238-fc824645a78a |
+| rehab_protocol_session | Rodrygo | Dor no isquiotibial esquerdo, 2026-11-14 | 39af2957-2bc7-4b23-89e6-c66177951ed7 | hamstring | /rehab-protocol/39af2957-2bc7-4b23-89e6-c66177951ed7 |
+| rehab_protocol_session | Valverde | Dor no gémeo direito, 2026-11-09 | 4e3e7d16-9ebb-402f-a785-c0909f94d782 | hamstring | /rehab-protocol/4e3e7d16-9ebb-402f-a785-c0909f94d782 |
+| rehab_protocol_session | Güler | Lesão no flexor da anca esquerda, 2026-11-11 | a0fcd2dc-b6d5-4171-bb98-1c6194b09eb7 | hamstring | /rehab-protocol/a0fcd2dc-b6d5-4171-bb98-1c6194b09eb7 |
+| rehab_protocol_session | Konaté | none | df55ea1a-9e0a-401c-91a0-3b1c3e6ac604 | ankle | /rehab-protocol/df55ea1a-9e0a-401c-91a0-3b1c3e6ac604 |
+| rehab_protocol_session | Vinicius | Entorse do tornozelo direito em treino, 2026-11-12 | 03a17572-36c1-48e5-beae-ada1894335a1 | ankle | /rehab-protocol/03a17572-36c1-48e5-beae-ada1894335a1 |
+| rehab_protocol_session | Mendy | Entorse do tornozelo esquerdo em jogo, 2026-11-05 | 88ebb859-de58-41cc-b7ca-fa00727822e0 | ankle | /rehab-protocol/88ebb859-de58-41cc-b7ca-fa00727822e0 |
+| rehab_protocol_session | Camavinga | Entorse do joelho esquerdo em jogo, 2026-11-08 | 99ff035a-624b-407a-9957-05fbb0f12213 | mcl_grade_i_ii | /rehab-protocol/99ff035a-624b-407a-9957-05fbb0f12213 |
+| rehab_protocol_session | Endrick | Dor no pubis em treino, 2026-11-15 | 0a811fad-5bec-4b30-adf1-a740a69fa3b0 | groin_chronic | /rehab-protocol/0a811fad-5bec-4b30-adf1-a740a69fa3b0 |
+| rehab_protocol_session | Mbappé | Dor no joelho direito ao salto, 2026-11-13 | 978e3cc1-509d-4c27-a504-b36ed4cd3173 | patellar_tendinopathy | /rehab-protocol/978e3cc1-509d-4c27-a504-b36ed4cd3173 |

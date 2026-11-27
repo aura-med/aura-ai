@@ -83,3 +83,33 @@ Row ids are not shown in the UI, so each record is identified by athlete id, tit
 | occurrence | Vinicius Junior | 818c429b-71c5-41aa-bfdc-e782a6a36397 | Entorse do tornozelo direito em treino | Trauma | Em Avaliação | 2026-11-12 |
 | occurrence | Vinicius Junior | 818c429b-71c5-41aa-bfdc-e782a6a36397 | Dor no ombro direito após queda | Trauma | Em Avaliação | 2026-11-25 |
 | occurrence | Vinicius Junior | 818c429b-71c5-41aa-bfdc-e782a6a36397 | Contusão na coxa esquerda | Trauma | Disponível | 2026-11-26 |
+
+## Diagnoses (2026-11-27, created via UI; row ids not exposed, identified by player, occurrence, date, URL)
+All carry "FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD" in the custom description (and the linked occurrence Observações). 25 diagnoses, 18 players. Each rehab plan was auto-created by the diagnosis (migration 099) for injuries and is still active.
+| type | player | occurrence (title, date) / link | diagnosis | status | URL |
+|---|---|---|---|---|---|
+| diagnosis | Thibaut Courtois | Contusão no dedo da mão direita em treino de bolas paradas, 2026-11-03 | Contusão de falange (injury, mão, traumática, treino) | Gestão de Carga | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Antonio Rüdiger | Contusão no joelho direito em treino, 2026-11-06 | JK3 Contusão do joelho (injury) | Disponível (edited from Indisponível) | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Antonio Rüdiger | Síndrome gripal com febre, 2026-11-18 | DI2 IVRS (disease) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Arda Güler | Lesão no flexor da anca esquerda, 2026-11-11 | MT1IM quadricípite grau I (injury, anca, match no) | Gestão de Carga | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Arda Güler | Amigdalite aguda, 2026-11-20 | DO1 Outra patologia médica (disease) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Aurélien Tchouaméni | Fascite plantar do pé direito, 2026-11-10 | JF4 Fascite plantar (injury, overuse) | Gestão de Carga | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Éder Militão | Dor na face posterior da coxa direita em sprint, 2026-11-04 | MT2IM isquiotibiais grau I (injury, sprint) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Eduardo Camavinga | Entorse do joelho esquerdo em jogo, 2026-11-08 | JK1MCL LCM (injury, jogo min 38, ligamentar) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Eduardo Camavinga | Rinite alérgica sazonal, 2026-11-10 | DO1 Outra patologia médica (disease) | Disponível (edited from Indisponível) | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Eduardo Camavinga | Gastroenterite aguda, 2026-11-17 | DI1 Gastroenterite aguda (disease) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Endrick | Dor no pubis em treino, 2026-11-15 | GG1 Pubalgia (injury, overuse) | Gestão de Carga | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Federico Valverde | Dor no gémeo direito, 2026-11-09 | ML1IM gastrocnémio grau I (injury) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Ferland Mendy | Entorse do tornozelo esquerdo em jogo, 2026-11-05 | JA1LII entorse tornozelo grau II (injury, jogo min 55) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Jude Bellingham | Dor no ombro esquerdo após queda, 2026-11-07 | JS3 Separação acromioclavicular (injury, jogo min 80) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Kylian Mbappé | Dor no joelho direito ao salto, 2026-11-13 | JK5 Tendinopatia patelar (injury, overuse) | Gestão de Carga | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Rodrygo | Dor no isquiotibial esquerdo, 2026-11-14 | MT2IM isquiotibiais grau I (injury) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Rodrygo | Conjuntivite aguda, 2026-11-16 | DO1 (disease) #1, RESOLVED 2026-11-27 | Disponível, resolved | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Rodrygo | Conjuntivite aguda, 2026-11-16 | DO1 (disease) #2 on the same occurrence after #1 resolved | Em Avaliação | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Rodrygo | Otite externa, 2026-11-21 | DO1 (disease) | Em Avaliação | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Vinicius Junior | Entorse do tornozelo direito em treino, 2026-11-12 | JA1LI entorse tornozelo grau I (injury) | Indisponível | /occurrences?squadId=8a078001-a960-40ce-ac97-c494e051fdea |
+| diagnosis | Dean Huijsen | none (athlete-page diagnosis, no occurrence) | ML1II gastrocnémio grau II (injury, jogo min 67) | Indisponível | /athletes/88150f37-1a33-43cd-8ea2-54cd766a2fc5 |
+| diagnosis | Ibrahima Konaté | none (athlete-page diagnosis, no occurrence) | JA1LI entorse tornozelo grau I (injury) | Gestão de Carga | /athletes/5cd33c69-35e8-4c40-86b1-e1ce0741e92a |
+| diagnosis | Álvaro Carreras | none (athlete-page diagnosis, no occurrence) | DC3 Défice de vitamina D (disease) | Em Avaliação | /athletes/ce4ff4a5-f730-4ed8-ab8f-aeecf5c02e80 |
+| diagnosis | Bernardo Silva | none (athlete-page diagnosis, no occurrence) | DS1 Perturbação do sono (disease) | Disponível | /athletes/70678b79-0c59-4e74-94d2-a9e4bb402695 |
+| diagnosis | Trent Alexander-Arnold | none (athlete-page diagnosis, no occurrence) | JH2 FAI (injury, overuse) | Gestão de Carga | /athletes/9d36aeec-321c-4ba4-9368-c4c69e217bda |

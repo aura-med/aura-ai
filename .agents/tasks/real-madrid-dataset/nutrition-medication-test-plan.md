@@ -223,7 +223,7 @@ Read back through the UI on `athletes/<id>?tab=medical` for all 26 players.
 | P-04 | PASS | `heightCm` in real-madrid-dataset.json equals the checklist for 26 of 26. Nine players have a different Wikipedia height stored as `heightCmWikipedia` (Courtois, Huijsen, Camavinga, Endrick, Mbappé, Güler, Cucurella, Diomande, Pitarch); the app uses the Transfermarkt value. |
 | P-05 | PASS | No `@`, `+` followed by digits, 9+ digit numbers, IBAN or passport text on the 26 pages (UI text) or in the dataset JSON. |
 | P-06 | PASS | The notes contain no injury, medication or health wording (checked per player). |
-| P-07 | PASS (known gap stays) | Supplement notes and medication notes show the marker on screen. Weights, skinfolds and urine values cannot carry it. |
+| P-07 | PASS (known gap stays, user-accepted exception, see 10.5) | Supplement notes and medication notes show the marker on screen. Weights, skinfolds and urine values cannot carry it. |
 | P-08 | PASS | Opening "Editar dados clínicos" and saving unchanged on Militão kept Altura 186 and the notes. |
 | P-09 | FAIL (defect D-4) | On Militão: 0 saved (Altura then shows "—"), -1 saved (shows "-1 cm"), 400 saved (shows "400 cm"). No validation or error. "abc" cannot be typed into the number field. Original 186 was restored and checked (186 cm, notes intact). nm-P09-height-*-stored.png |
 | P-10 | NOT RUN | No pre-profile notes snapshot to compare. |
@@ -242,6 +242,8 @@ Read back through the UI on `athletes/<id>?tab=medical` for all 26 players.
 ### 10.5 Records left in the app
 
 Weights and assessments have no UI delete, so they remain (listed in entity-id-log.md). Test supplements and test medications were deleted. Militão's skinfold limit is now 55 mm and his Altura is 186 cm (restored).
+
+**User-accepted exception (review B1, 2026-11-27):** the user chose to keep these unlabeled records instead of deleting them: Militão weights 79.1 kg (27/11) and 78.0 kg (26/11), Rodrygo weight 80.2 kg (27/11), Militão's assessment, Rodrygo's empty assessment, and Militão's 55 mm skinfold limit (which shows "ACIMA DO LIMITE" on /nutrition). They are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD and make no claim about the real players' health. The tables have no notes field, so the label is not on screen. Reviewers and readers must treat them as invented. No DB delete was run.
 
 ### 10.6 Summary
 

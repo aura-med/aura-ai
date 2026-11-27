@@ -89,3 +89,6 @@
 - Direct DB access: none used.
 - Side effects: weights and assessments remain (no UI delete). Militão skinfold limit set to 55 mm. Militão height was set to 0, -1, 400 during P-09 and restored to 186 (verified). The first medication run completed but its console output was lost; the whole medication set was recreated and re-run, final state is empty.
 - gates/nutmed.json does not exist, so there were no review findings to fix.
+## Nutrition/medication review fix B1 (2026-11-27)
+- gates/nutmed.json B1: unlabeled invented weights, assessments and Militão's 55 mm limit on real players' pages. User chose option 2: accept the exception, keep the records. No DB or app change was made.
+- Recorded the acceptance in the plan (section 10.5 and P-07 result) and in entity-id-log.md. Verdict stays with the reviewer.

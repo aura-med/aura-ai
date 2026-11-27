@@ -158,7 +158,7 @@ Auto-created empty by diagnosis (migration 099) for 16 injury players, then edit
 | occurrence (review fix B1) | Bernardo Silva | complaint, Disponível | Sono irregular em período de viagens (ref. diagnóstico), 2026-11-21 | same |
 | occurrence (review fix B1) | Trent Alexander-Arnold | complaint, Disponível | Desconforto na anca direita com sobrecarga (ref. diagnóstico), 2026-11-19 | same |
 ## Nutrition and medication test records (2026-11-27, all FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD)
-Created through the UI. Ids are not shown on screen; records are identified by athlete and date. Weights and assessments have no UI delete and remain.
+Created through the UI. Ids are not shown on screen; records are identified by athlete and date. Weights and assessments have no UI delete and remain. User accepted this exception (review B1): rows below marked "remains" stay, are invented, and are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD even though not labeled on screen.
 | type | athlete | key | value | status |
 |---|---|---|---|---|
 | athlete_daily_weight | Éder Militão (2f8da770-4f8e-4761-a004-e6b41b68ed81) | 2026-11-27 | 79.1 kg (78.4, 78.9, then 79.1 by upsert) | remains |

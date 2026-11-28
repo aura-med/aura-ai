@@ -243,7 +243,7 @@ Read back through the UI on `athletes/<id>?tab=medical` for all 26 players.
 
 Weights and assessments have no UI delete, so they remain (listed in entity-id-log.md). Test supplements and test medications were deleted. Militão's skinfold limit is now 55 mm and his Altura is 186 cm (restored).
 
-**User-accepted exception (review B1, 2026-11-27):** the user chose to keep these unlabeled records instead of deleting them: Militão weights 79.1 kg (27/11) and 78.0 kg (26/11), Rodrygo weight 80.2 kg (27/11), Militão's assessment, Rodrygo's empty assessment, and Militão's 55 mm skinfold limit (which shows "ACIMA DO LIMITE" on /nutrition). They are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD and make no claim about the real players' health. The tables have no notes field, so the label is not on screen. Reviewers and readers must treat them as invented. No DB delete was run.
+**User-accepted exception (review B1, 2026-11-27):** the user explicitly confirmed option B ("keep the records, exception accepted") in the workflow reply. The user chose to keep these unlabeled records instead of deleting them: Militão weights 79.1 kg (27/11) and 78.0 kg (26/11), Rodrygo weight 80.2 kg (27/11), Militão's assessment, Rodrygo's empty assessment, and Militão's 55 mm skinfold limit (which shows "ACIMA DO LIMITE" on /nutrition). They are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD and make no claim about the real players' health. The tables have no notes field, so the label is not on screen. Reviewers and readers must treat them as invented. No DB delete was run.
 
 ### 10.6 Summary
 

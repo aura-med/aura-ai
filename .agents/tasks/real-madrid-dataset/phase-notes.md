@@ -92,3 +92,6 @@
 ## Nutrition/medication review fix B1 (2026-11-27)
 - gates/nutmed.json B1: unlabeled invented weights, assessments and Militão's 55 mm limit on real players' pages. User chose option 2: accept the exception, keep the records. No DB or app change was made.
 - Recorded the acceptance in the plan (section 10.5 and P-07 result) and in entity-id-log.md. Verdict stays with the reviewer.
+## Nutrition/medication review fix B1, user decision (2026-11-27)
+- I asked the user to choose A (delete via DB), B (keep, explicit acceptance) or C (move to a fictional athlete). The user answered "B". The exception is now explicitly confirmed by the user in this workflow: the Militão and Rodrygo weights, assessments and Militão's 55 mm skinfold limit stay. They are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD and make no claim about the real players' health.
+- No DB or app change was made. Plan section 10.5 and entity-id-log.md already list the records as "remains"; section 10.5 wording updated to cite the explicit confirmation. Verdict stays with the reviewer.

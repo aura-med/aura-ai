@@ -13,7 +13,7 @@ function sanitizeModalities(input: unknown): string[] {
 
 const SESSION_TYPES = new Set<string>([
   'physio', 'gym', 'massage', 'field', 'other',
-  'medical_evaluation', 'medical_treatment', 'ultrasound', 'recovery_methods',
+  'medical_evaluation', 'recovery_methods',
   'podiatry', 'specialist_consultation',
 ])
 

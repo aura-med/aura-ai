@@ -33,8 +33,6 @@ const SESSION_TYPE_COLOR: Record<string, string> = {
   massage: 'var(--sophi-purple)',
   field: 'var(--sophi-green)',
   medical_evaluation: 'var(--sophi-danger)',
-  medical_treatment: 'var(--sophi-danger)',
-  ultrasound: 'var(--sophi-blue)',
   recovery_methods: 'var(--sophi-teal, #2dd4bf)',
   podiatry: 'var(--sophi-teal, #2dd4bf)',
   specialist_consultation: 'var(--sophi-orange)',

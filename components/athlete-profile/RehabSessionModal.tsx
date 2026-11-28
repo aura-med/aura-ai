@@ -13,8 +13,6 @@ const SESSION_TYPES: { value: RehabSession['session_type']; label: string }[] = 
   { value: 'massage',                label: 'Massagem' },
   { value: 'field',                  label: 'Campo' },
   { value: 'medical_evaluation',     label: 'Avaliação Médica' },
-  { value: 'medical_treatment',      label: 'Tratamento Médico' },
-  { value: 'ultrasound',             label: 'Ecografia' },
   { value: 'recovery_methods',       label: 'Métodos de Recuperação' },
   { value: 'podiatry',               label: 'Podólogo' },
   { value: 'specialist_consultation', label: 'Consulta de Especialidade' },
@@ -23,13 +21,14 @@ const SESSION_TYPES: { value: RehabSession['session_type']; label: string }[] = 
 
 // Session types where a structured sets/reps/load exercise log doesn't apply.
 const TYPES_WITHOUT_EXERCISES = new Set<RehabSession['session_type']>([
-  'medical_evaluation', 'medical_treatment', 'ultrasound', 'podiatry', 'specialist_consultation',
+  'medical_evaluation', 'podiatry', 'specialist_consultation',
 ])
 
+// Avaliação Médica covers evaluations, treatments (PRP, ácido hialurónico…)
+// and ecografia alike — see the images section below too.
 const DESCRIPTION_PLACEHOLDER: Partial<Record<RehabSession['session_type'], string>> = {
-  medical_treatment: 'ex: PRP, Ácido Hialurónico, infiltração…',
+  medical_evaluation: 'ex: achados da avaliação/ecografia, PRP, Ácido Hialurónico…',
   specialist_consultation: 'ex: Ortopedista — Dr. Silva, Hospital da Luz',
-  ultrasound: 'Achados da ecografia…',
   podiatry: 'Observações do podólogo…',
   recovery_methods: 'ex: crioterapia, compressão, flutuação…',
 }
@@ -342,8 +341,8 @@ export function RehabSessionModal({ athleteId, existing, occurrences, plans, onC
             />
           </div>
 
-          {/* Ecografia — image uploads */}
-          {sessionType === 'ultrasound' && (
+          {/* Imagens (ecografia, etc.) — available for Avaliação Médica */}
+          {sessionType === 'medical_evaluation' && (
             <div className="space-y-2">
               <label className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'var(--sophi-text3)' }}>
                 Imagens

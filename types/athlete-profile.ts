@@ -144,18 +144,19 @@ export interface MedicationRecord {
 
 export type RehabSessionType =
   | 'physio' | 'gym' | 'massage' | 'field' | 'other'
-  | 'medical_evaluation' | 'medical_treatment' | 'ultrasound' | 'recovery_methods'
+  | 'medical_evaluation' | 'recovery_methods'
   | 'podiatry' | 'specialist_consultation'
 
 // Shared with TreatmentsTab (the list itself) and the Feed (activity labels).
+// Avaliação Médica covers medical evaluations, treatments (PRP, ácido
+// hialurónico…) and ecografia alike — user feedback was that splitting
+// those into separate types was a distinction without a difference.
 export const SESSION_TYPE_LABEL: Record<RehabSessionType, string> = {
   physio: 'Fisioterapia',
   gym: 'Ginásio',
   massage: 'Massagem',
   field: 'Campo',
   medical_evaluation: 'Avaliação Médica',
-  medical_treatment: 'Tratamento Médico',
-  ultrasound: 'Ecografia',
   recovery_methods: 'Métodos de Recuperação',
   podiatry: 'Podólogo',
   specialist_consultation: 'Consulta de Especialidade',

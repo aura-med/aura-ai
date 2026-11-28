@@ -95,3 +95,12 @@
 ## Nutrition/medication review fix B1, user decision (2026-11-27)
 - I asked the user to choose A (delete via DB), B (keep, explicit acceptance) or C (move to a fictional athlete). The user answered "B". The exception is now explicitly confirmed by the user in this workflow: the Militão and Rodrygo weights, assessments and Militão's 55 mm skinfold limit stay. They are FICTIONAL TEST DATA - NOT A REAL MEDICAL RECORD and make no claim about the real players' health.
 - No DB or app change was made. Plan section 10.5 and entity-id-log.md already list the records as "remains"; section 10.5 wording updated to cite the explicit confirmation. Verdict stays with the reviewer.
+## Final acceptance documents (2026-11-28)
+- Wrote pass-fail-checklist.md and final-report.md. gates/final.json does not exist, so there were no final review findings to fix.
+- Live UI re-check through Playwright (scripts /tmp/rm/final-live.mjs, final-cal.mjs, final-orph.mjs, not committed; credentials from .env.local at runtime). Screenshots: screenshots/final-*.png.
+- Live counts: squad 26 (/squad, /athletes, /settings/squads); calendar 62 = 47 official + 11 internal + 4 placeholders; occurrences 41 for 18 players; diagnoses 19 on occurrence rows + 5 on athlete pages = 24 visible (25 logged, 1 resolved and hidden); rehab plans "Ativos (20)" for 20 athletes; protocol list "10 atletas em protocolo".
+- Mismatch found and cleared: first calendar pass counted 56 (43/11/2) because months had not rendered; rerun with longer waits counted 62. The rehab page shows 40 athlete links for 20 rows (2 links per row), not a data issue.
+- Roster re-verified against realmadrid.com first-team page on 2026-11-28: 26 players, same names and numbers.
+- Secret scan: all 8 values of 12+ characters or SOPHI_TEST_* in .env.local searched in every file of this directory: 0 hits.
+- Checklist result: 15 PASS, 5 PASS with limits, 3 FAIL (admin-portal creation not done by user decision Path B; injury resolve/one-injury rule/protocol detail defects; fictional marker missing on weights, assessments and skinfold limit, user-accepted).
+- No repo code or DB changed in this step.

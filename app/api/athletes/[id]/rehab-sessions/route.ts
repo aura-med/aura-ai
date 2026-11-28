@@ -11,9 +11,27 @@ function sanitizeModalities(input: unknown): string[] {
   return [...new Set(input.filter((m): m is string => typeof m === 'string' && MODALITY_SET.has(m)))]
 }
 
+const SESSION_TYPES = new Set<string>([
+  'physio', 'gym', 'massage', 'field', 'other',
+  'medical_evaluation', 'medical_treatment', 'ultrasound', 'recovery_methods',
+  'podiatry', 'specialist_consultation',
+])
+
+function sanitizeSessionType(input: unknown): string {
+  return typeof input === 'string' && SESSION_TYPES.has(input) ? input : 'physio'
+}
+
+// Image URLs come from the client having already uploaded to Supabase
+// Storage (same bucket/flow as medical documents) — this just caps count
+// and drops anything that isn't a non-empty string.
+function sanitizeImageUrls(input: unknown): string[] {
+  if (!Array.isArray(input)) return []
+  return input.filter((u): u is string => typeof u === 'string' && u.trim().length > 0).slice(0, 20)
+}
+
 type Ctx = { params: Promise<{ id: string }> }
 
-const COLUMNS = 'id, athlete_id, session_date, session_type, duration_minutes, description, clinician_name, notes, occurrence_id, rehab_plan_id, pse, exercises, modalities, created_at, updated_at'
+const COLUMNS = 'id, athlete_id, session_date, session_type, duration_minutes, description, clinician_name, notes, occurrence_id, rehab_plan_id, pse, exercises, modalities, image_urls, created_at, updated_at'
 
 // Trusts only the shape the client-side exercise-row editor produces; drops
 // anything else rather than persisting arbitrary client JSON.
@@ -113,7 +131,7 @@ export async function POST(req: Request, { params }: Ctx) {
     .insert({
       athlete_id:       id,
       session_date:     body.session_date,
-      session_type:     body.session_type ?? 'physio',
+      session_type:     sanitizeSessionType(body.session_type),
       duration_minutes: body.duration_minutes ? Number(body.duration_minutes) : null,
       description:      body.description ?? null,
       clinician_name:   body.clinician_name ?? null,
@@ -123,6 +141,7 @@ export async function POST(req: Request, { params }: Ctx) {
       pse:              sanitizePse(body.pse),
       exercises:        sanitizeExercises(body.exercises),
       modalities:       sanitizeModalities(body.modalities),
+      image_urls:       sanitizeImageUrls(body.image_urls),
     })
     .select(COLUMNS)
     .single()
@@ -160,7 +179,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   // still clearable by explicitly sending it as null.
   const updateData: Record<string, unknown> = { updated_at: new Date().toISOString() }
   if ('session_date' in rest) updateData.session_date = rest.session_date
-  if ('session_type' in rest) updateData.session_type = rest.session_type
+  if ('session_type' in rest) updateData.session_type = sanitizeSessionType(rest.session_type)
   if ('duration_minutes' in rest) updateData.duration_minutes = rest.duration_minutes ? Number(rest.duration_minutes) : null
   if ('description' in rest) updateData.description = rest.description ?? null
   if ('clinician_name' in rest) updateData.clinician_name = rest.clinician_name ?? null
@@ -170,6 +189,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if ('pse' in rest) updateData.pse = sanitizePse(rest.pse)
   if ('exercises' in rest) updateData.exercises = sanitizeExercises(rest.exercises)
   if ('modalities' in rest) updateData.modalities = sanitizeModalities(rest.modalities)
+  if ('image_urls' in rest) updateData.image_urls = sanitizeImageUrls(rest.image_urls)
 
   const { data, error } = await supabase
     .from('rehab_sessions')

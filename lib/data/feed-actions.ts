@@ -12,6 +12,7 @@ export const FEED_ACTIONS = [
   'rehab_plan.close',
   'rehab_criterion.complete',
   'rehab_day.log',
+  'rehab_session.create',
   'medication.administer',
   'weight.create',
   'wellness.checkin',

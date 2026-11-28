@@ -142,7 +142,25 @@ export interface MedicationRecord {
 
 // ── Rehab Sessions ────────────────────────────────────────────────────────────
 
-export type RehabSessionType = 'physio' | 'gym' | 'massage' | 'field' | 'other'
+export type RehabSessionType =
+  | 'physio' | 'gym' | 'massage' | 'field' | 'other'
+  | 'medical_evaluation' | 'medical_treatment' | 'ultrasound' | 'recovery_methods'
+  | 'podiatry' | 'specialist_consultation'
+
+// Shared with TreatmentsTab (the list itself) and the Feed (activity labels).
+export const SESSION_TYPE_LABEL: Record<RehabSessionType, string> = {
+  physio: 'Fisioterapia',
+  gym: 'Ginásio',
+  massage: 'Massagem',
+  field: 'Campo',
+  medical_evaluation: 'Avaliação Médica',
+  medical_treatment: 'Tratamento Médico',
+  ultrasound: 'Ecografia',
+  recovery_methods: 'Métodos de Recuperação',
+  podiatry: 'Podólogo',
+  specialist_consultation: 'Consulta de Especialidade',
+  other: 'Outro',
+}
 
 // One exercise line within a session's structured log — mirrors the club's
 // paper/Excel session sheets (exercise name, sets, reps or hold duration,
@@ -169,6 +187,7 @@ export interface RehabSession {
   pse: number | null
   exercises: RehabSessionExercise[]
   modalities: string[]
+  image_urls: string[]
   created_at: string
   updated_at: string
 }
@@ -176,6 +195,8 @@ export interface RehabSession {
 export const TREATMENT_MODALITIES = [
   'Crioterapia', 'Eletroterapia', 'Dry Needling', 'Ligadura Funcional',
   'Ondas de Choque', 'TENS', 'Mobilização Articular', 'TECAR',
+  'Mobilização de Tecidos Moles', 'Drenagem', 'Neurodinâmica', 'Pressoterapia',
+  'Sauna', 'Banho de Gelo', 'Banho de Contraste',
 ] as const
 
 // ── Rehab Plan Calendar (migration 034) ───────────────────────────────────────

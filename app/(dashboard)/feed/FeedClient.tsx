@@ -7,6 +7,7 @@
 // getClinicalActivityFeed, which now reads full history straight from each
 // source table (migration 106), not just audit_logs.
 import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   Loader2, ClipboardPlus, CheckCircle2, ClipboardList, Stethoscope, BadgeCheck,
   Flag, Target, Scale, HeartPulse, UserPlus, UserCog, UserMinus, UserCheck,
@@ -15,6 +16,7 @@ import {
 import { AthleteAvatar } from '@/components/ui/AthleteAvatar'
 import { getClinicalActivityFeed, type ActivityFeedItemDTO } from '@/lib/data/activity-feed'
 import type { FeedAction } from '@/lib/data/feed-actions'
+import { SESSION_TYPE_LABEL, type RehabSessionType } from '@/types/athlete-profile'
 
 interface AthleteOption {
   id: string
@@ -43,7 +45,7 @@ const CATEGORY_ACTIONS: Record<Category, FeedAction[] | null> = {
   occurrences: ['occurrence.create', 'occurrence.resolve', 'occurrence_record.create'],
   diagnoses: ['diagnosis.create', 'diagnosis.resolve'],
   rehab: ['rehab_plan.create', 'rehab_plan.close', 'rehab_criterion.complete'],
-  treatments: ['rehab_day.log', 'medication.administer'],
+  treatments: ['rehab_day.log', 'rehab_session.create', 'medication.administer'],
   wellness: ['weight.create', 'wellness.checkin'],
   admin: ['athlete.create', 'athlete.update', 'athlete.disable', 'athlete.enable', 'squad.create', 'squad.update', 'user.invite'],
 }
@@ -131,6 +133,20 @@ const ACTION_META: Record<FeedAction, ActionMeta> = {
       return period ? `${period} — ${content}` : content
     },
   },
+  'rehab_session.create': {
+    icon: Dumbbell, color: 'var(--sophi-accent)',
+    verb: (d) => {
+      const type = fmtDetail(d, 'sessionType') as RehabSessionType | null
+      const label = type ? (SESSION_TYPE_LABEL[type] ?? type) : null
+      return label ? `registou uma sessão — ${label}` : 'registou uma sessão de tratamento'
+    },
+    sub: (d) => {
+      const modalities = Array.isArray(d.modalities) ? (d.modalities as string[]) : []
+      const duration = d.durationMinutes != null ? `${d.durationMinutes} min` : null
+      const parts = [duration, modalities.length ? modalities.join(', ') : null, fmtDetail(d, 'description')]
+      return parts.filter(Boolean).join(' · ') || null
+    },
+  },
   'medication.administer': {
     icon: Pill, color: 'var(--sophi-danger)',
     verb: () => 'administrou medicação',
@@ -176,6 +192,7 @@ function timeLabel(iso: string): string {
 }
 
 export function FeedClient({ athletes, squadId }: FeedClientProps) {
+  const router = useRouter()
   const [items, setItems] = useState<ActivityFeedItemDTO[]>([])
   const [page, setPage] = useState(0)
   const [hasMore, setHasMore] = useState(false)
@@ -271,9 +288,18 @@ export function FeedClient({ athletes, squadId }: FeedClientProps) {
                 const detail = item.detail ?? {}
                 const subtext = meta?.sub(detail) ?? null
 
+                const goToAthlete = item.athleteId
+                  ? () => router.push(`/athletes/${item.athleteId}${item.squadId ? `?squadId=${item.squadId}` : ''}`)
+                  : undefined
+
                 return (
                   <div key={item.id} className="flex items-start gap-3 px-4 py-3 border-b last:border-b-0" style={{ borderColor: 'var(--sophi-border)' }}>
-                    <div className="relative shrink-0">
+                    <div
+                      className="relative shrink-0"
+                      style={{ cursor: goToAthlete ? 'pointer' : undefined }}
+                      onClick={goToAthlete}
+                      title={goToAthlete ? `Ver ficheiro clínico de ${item.athleteName}` : undefined}
+                    >
                       {item.athleteId && item.athleteName ? (
                         <AthleteAvatar photoUrl={item.athletePhotoUrl} name={item.athleteName} size={32} />
                       ) : (
@@ -292,12 +318,29 @@ export function FeedClient({ athletes, squadId }: FeedClientProps) {
                       <p className="text-[12px] leading-snug" style={{ color: 'var(--sophi-text)' }}>
                         {meta?.selfReported ? (
                           <>
-                            <span className="font-semibold">{item.athleteName}</span>{' '}{meta.verb(detail)}
+                            <span
+                              className="font-semibold"
+                              style={{ cursor: goToAthlete ? 'pointer' : undefined, textDecoration: goToAthlete ? 'underline' : undefined, textDecorationColor: 'var(--sophi-border2)' }}
+                              onClick={goToAthlete}
+                            >
+                              {item.athleteName}
+                            </span>{' '}{meta.verb(detail)}
                           </>
                         ) : (
                           <>
                             <span className="font-semibold">{item.actorName}</span>{' '}{meta?.verb(detail) ?? item.action}
-                            {item.athleteName && <> — <span className="font-semibold">{item.athleteName}</span></>}
+                            {item.athleteName && (
+                              <>
+                                {' — '}
+                                <span
+                                  className="font-semibold"
+                                  style={{ cursor: goToAthlete ? 'pointer' : undefined, textDecoration: goToAthlete ? 'underline' : undefined, textDecorationColor: 'var(--sophi-border2)' }}
+                                  onClick={goToAthlete}
+                                >
+                                  {item.athleteName}
+                                </span>
+                              </>
+                            )}
                           </>
                         )}
                       </p>

@@ -6,6 +6,8 @@ apps/admin/node_modules/
 
 # local tool configs
 .codex/
+.kiro/
+.agents/*
 
 # local docs / planning artifacts
 docs/
